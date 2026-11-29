@@ -1,0 +1,15 @@
+{
+  "fixture": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "path": "/health"
+  },
+  "load": {
+    "default_threads": 1,
+    "min_threads": 1,
+    "max_threads": 2,
+    "default_duration_seconds": 5,
+    "min_duration_seconds": 1,
+    "max_duration_seconds": 5
+  }
+}
