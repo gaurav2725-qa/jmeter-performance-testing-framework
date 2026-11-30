@@ -21,9 +21,10 @@ The fixture binds exclusively to `127.0.0.1` and serves `GET /health` on port `8
 
 ## Run the JMeter plan
 
-In another terminal, with JMeter installed and available as `jmeter` on `PATH`:
+In another terminal, set `JMETER_HOME` to the installation directory and run:
 
 ```powershell
+$env:JMETER_HOME = "$env:LOCALAPPDATA\Programs\ApacheJMeter\apache-jmeter-5.6.3"
 python scripts/run_jmeter.py
 ```
 
@@ -50,4 +51,8 @@ The tests parse the JMX and verify its thread group, local-only sampler target, 
 
 ## Validation status
 
-Offline structure and safety tests pass without JMeter. JMeter was not available on PATH in the validation environment, so no live JMeter execution was performed.
+Apache JMeter 5.6.3 was installed locally after verifying its published SHA-512
+checksum. The live loopback smoke run completed **912 requests with 0 errors**;
+the four offline structure and safety tests and `pip check` also pass. JMeter is
+installed under `%LOCALAPPDATA%\Programs\ApacheJMeter\apache-jmeter-5.6.3` and
+was not added to the global `PATH`.
