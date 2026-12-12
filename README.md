@@ -2,6 +2,20 @@
 
 A small Apache JMeter starter that targets only its bundled HTTP fixture on `127.0.0.1:8000`. It makes no external requests, needs no credentials, and intentionally has conservative limits: **1 thread and 5 seconds by default**, with a hard cap of **2 threads and 5 seconds**.
 
+## Description and workflow
+
+**Description:** A loopback-only Apache JMeter smoke-test starter with a bundled HTTP fixture, no
+credentials, and tightly bounded load settings.
+
+**Workflow:**
+1. Start the bundled fixture on `127.0.0.1:8000`.
+2. Run the JMeter plan in non-GUI mode against the fixed loopback endpoint.
+3. The runner validates configured load limits and writes the smoke results to the ignored
+   results directory.
+
+**Run and validate:** Run offline checks with `python -m unittest discover -s tests -v`. For a live run, start
+   `python scripts/start_fixture.py`, set `JMETER_HOME`, then run `python scripts/run_jmeter.py`.
+
 ## Requirements
 
 - Python 3.9+ (standard library only)
